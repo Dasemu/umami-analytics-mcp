@@ -1,13 +1,16 @@
 name: CI
 
 on:
+<<<<<<< HEAD
   pull_request:
     branches: [development, main]
+=======
+>>>>>>> origin/main
   push:
-    branches: [development, main]
+  pull_request:
 
 jobs:
-  build:
+  ci:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,7 +23,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      # No linter or test suite is configured yet; this is a basic sanity check
-      # that the source at least compiles.
+      # No linter or test suite is configured; compile check as a sanity test.
       - name: Compile check
-        run: python -m py_compile server.py
+        run: python -m compileall -q server.py
+
