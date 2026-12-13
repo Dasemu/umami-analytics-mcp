@@ -18,7 +18,10 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      # No linter or test suite is configured; compile check as a sanity test.
+      # No linter is configured: compile check, then the unit tests (Umami API mocked).
       - name: Compile check
         run: python -m compileall -q server.py
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
 

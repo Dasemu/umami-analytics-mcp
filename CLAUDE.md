@@ -7,7 +7,7 @@ streamable-HTTP, for use by MCP clients (e.g. Claude).
 ## Commands
 - Dev: `python server.py` (reads `UMAMI_HOST`, `UMAMI_USERNAME`, `UMAMI_PASSWORD` from env; see `.env.example`)
 - Install: `pip install -r requirements.txt`
-- Test: no test suite yet
+- Test: `python -m unittest discover -s tests` (stdlib unittest, Umami API mocked with `httpx.MockTransport`)
 - Lint: no linter configured yet
 - Build: none (plain Python, run directly; `nixpacks.toml` defines the start command for Nixpacks-based hosting)
 
@@ -22,7 +22,8 @@ a 401. Each `@mcp.tool()` function wraps one Umami REST endpoint. See `docs/` fo
 - Dates/times accepted from callers are ISO strings or raw millisecond epochs (`_to_ms`).
 
 ## Workflow quirks
-- No tests or linter are set up; CI only compiles the source as a sanity check.
+- No linter is set up; CI compiles the source and runs the unit tests.
+- Metric/filter names follow Umami 3 (`path`, `utmSource`...); `path`/`url` fall back to each other for Umami 2.
 
 ## Deployment
 Currently started via Nixpacks (`nixpacks.toml` → `python server.py`). This does not yet
