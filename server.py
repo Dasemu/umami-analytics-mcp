@@ -8,8 +8,9 @@ from mcp.server.mcpserver import MCPServer
 UMAMI_HOST = os.environ["UMAMI_HOST"].rstrip("/")
 UMAMI_USERNAME = os.environ["UMAMI_USERNAME"]
 UMAMI_PASSWORD = os.environ["UMAMI_PASSWORD"]
-BIND_HOST = os.environ.get("BIND_HOST", "127.0.0.1")
-BIND_PORT = int(os.environ.get("BIND_PORT", "8083"))
+# remote-mcp-manager injects HOST/PORT; BIND_HOST/BIND_PORT remain for standalone runs.
+BIND_HOST = os.environ.get("HOST") or os.environ.get("BIND_HOST", "127.0.0.1")
+BIND_PORT = int(os.environ.get("PORT") or os.environ.get("BIND_PORT", "8083"))
 
 # Umami 3 metric types. Umami 2 used "url" for what is now "path": both are accepted and
 # the server falls back to the other name if the instance rejects one.

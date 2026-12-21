@@ -26,9 +26,10 @@ a 401. Each `@mcp.tool()` function wraps one Umami REST endpoint. See `docs/` fo
 - Metric/filter names follow Umami 3 (`path`, `utmSource`...); `path`/`url` fall back to each other for Umami 2.
 
 ## Deployment
-Currently started via Nixpacks (`nixpacks.toml` → `python server.py`). This does not yet
-follow the standard LXC/VPS + systemd + authenticated update-endpoint setup described in the
-`web-deploy` skill; see `LESSONS.md`.
+Deployed through [remote-mcp-manager](https://github.com/Dasemu/remote-mcp-manager): it builds with
+Nixpacks (`nixpacks.toml` → `python server.py`), injects `HOST`/`PORT` and proxies an authenticated
+`/mcp/<slug>` URL (the server has no auth of its own). It intentionally does not follow the standard
+LXC/VPS + systemd setup of the `web-deploy` skill; see `LESSONS.md`.
 
 ## Gotchas
 - `UMAMI_HOST`, `UMAMI_USERNAME`, `UMAMI_PASSWORD` are required; the process raises on import
