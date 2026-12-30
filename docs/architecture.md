@@ -30,11 +30,11 @@ Dates are accepted as ISO date/datetime strings or raw millisecond epochs, norma
 
 ## Transport
 
-Runs as `streamable-http` via `mcp.run(...)`, bound to `BIND_HOST`/`BIND_PORT`
-(defaults `127.0.0.1:8083`).
+Runs as `streamable-http` via `mcp.run(...)`, bound to `HOST`/`PORT` (as injected by
+remote-mcp-manager) or `BIND_HOST`/`BIND_PORT` (defaults `127.0.0.1:8083`).
 
 ## Deployment
 
-Currently started via Nixpacks (`nixpacks.toml`: `python server.py`). This has not yet been
-brought in line with the standard LXC/VPS + systemd + authenticated update-endpoint setup
-(see root `LESSONS.md`); no systemd unit, update script, or update endpoint exist yet.
+Deployed through [remote-mcp-manager](https://github.com/Dasemu/remote-mcp-manager): it builds the repo
+with Nixpacks (`nixpacks.toml`: `python server.py`), injects `HOST`/`PORT` and proxies an
+authenticated `/mcp/<slug>` URL to the container. The server has no authentication of its own.
